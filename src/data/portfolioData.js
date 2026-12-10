@@ -5,7 +5,7 @@ export const PROFILE = {
   location: "Ibadan City, Nigeria",
   timezone: "Africa/Lagos",
   availability: "Available for new projects",
-  bio: "I help businesses elevate their online presence.",
+  bio: "I partner with businesses to build, strengthen, and expand their digital footprint. Through targeted online strategies, I help brands stand out in crowded markets, connect meaningfully with their ideal audience, and turn online visibility into measurable growth.",
   archHeadline: "Sites that elevate\nyour brand",
   email: "eniolafapetu9@gmail.com",
   phoneDisplay: "07065024196",
@@ -15,9 +15,9 @@ export const PROFILE = {
   whatsappHref:
     "https://wa.me/2347065024196?text=Hi%20Eniola%2C%20I%27d%20love%20to%20discuss%20a%20project%20with%20you.",
   // Primary hero portrait (Ash Grey theme)
-  portraitSrc: "/images/hero-placeholde.svg",
+  portraitSrc: "/images/highqual1.png",
   // Alternate hero portrait (Burlywood theme)
-  portraitSrcAlt: "/images/hero-placeholder-burlywood.svg",
+  portraitSrcAlt: "/images/highqual1.png",
 };
 
 export const ABOUT_BIO = {
@@ -25,15 +25,15 @@ export const ABOUT_BIO = {
   headlineLead: "Where structured engineering meets",
   headlineAccent: "intentional design.",
   paragraphs: [
-    "I’m Fapetu Gabriel Eniola—a web developer, UI designer, and 400-level Computer Science student at Redeemer’s University based in Ibadan, Nigeria. Over the past four years, I’ve focused on building fast, responsive web applications and storefronts that help brands stand out online.",
-    "During my 24-week SIWES Industrial Training at Guaranty Trust Bank (GTBank), I worked hands-on resolving software faults, workstation issues, and internal application workflows—sharpening my ability to diagnose production problems calmly under real operational pressure.",
+    "I’m Fapetu Gabriel Eniola. I'm a web developer, UI designer, and 400-level Computer Science student at Redeemer’s University based in Ibadan, Nigeria. Over the past four years, I’ve focused on building fast, responsive web applications and storefronts that help brands stand out online.",
+    "During my 24-week SIWES Industrial Training at Guaranty Trust Bank (GTBank), I worked hands-on resolving software faults, workstation issues, and internal application workflows, sharpening my ability to diagnose production problems calmly under real operational pressure.",
     "Because I handle both interface design and production engineering, nothing gets lost in translation. I pair clean React and Tailwind architecture with thoughtful typography, fluid motion, and technical SEO so every product feels effortless on mobile and desktop alike.",
   ],
   pillars: [
     {
       label: "BASED IN",
-      value: "Ibadan, Nigeria (WAT)",
-      detail: "Working with local & global clients",
+      value: "Ibadan, Nigeria",
+      detail: "Working with local & global clients/businesses",
     },
     {
       label: "INDUSTRY EXPERIENCE",
