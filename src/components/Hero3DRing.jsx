@@ -1,0 +1,342 @@
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { HERO_RING_ITEMS } from "../data/portfolioData.js";
+
+const CARD_FALLBACK_SVG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none"><rect width="400" height="240" fill="#1E2022"/><text x="200" y="125" text-anchor="middle" fill="#FAF9F6" font-family="sans-serif" font-size="14">Project Preview</text></svg>`,
+  );
+
+// =========================================================================
+// SHARED 3D RING ENGINE (Battery-aware, offscreen-paused & reduced-motion safe)
+// =========================================================================
+const sharedRingState = {
+  rotation: 0,
+  velocity: 0,
+  isDragging: false,
+  isHovered: false,
+  isDocumentHidden: false,
+  prefersReducedMotion: false,
+  lastTime: 0,
+  rafId: null,
+};
+
+const ringSubscribers = new Set();
+
+function applyRingFrame(sub) {
+  const { slotRefs, stageConfig, angleStep } = sub;
+  const rot = sharedRingState.rotation;
+
+  for (let i = 0; i < slotRefs.length; i++) {
+    const el = slotRefs[i];
+    if (!el) continue;
+
+    let wrappedAngle = (i * angleStep + rot) % 360;
+    if (wrappedAngle > 180) wrappedAngle -= 360;
+    if (wrappedAngle < -180) wrappedAngle += 360;
+
+    const absAngle = Math.abs(wrappedAngle);
+    const isVisible = absAngle < 86;
+    const opacity = isVisible
+      ? Math.min(1, Math.max(0, (86 - absAngle) / 14))
+      : 0;
+
+    el.style.transform = `rotateY(${wrappedAngle.toFixed(3)}deg) translateZ(${-stageConfig.radius}px)`;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.visibility = isVisible ? "visible" : "hidden";
+    el.style.pointerEvents = isVisible ? "auto" : "none";
+  }
+}
+
+function shouldRunTicker() {
+  if (ringSubscribers.size === 0 || sharedRingState.isDocumentHidden) {
+    return false;
+  }
+  for (const sub of ringSubscribers) {
+    if (!sub.isPaused && !sub.isOffscreen) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function tickSharedRing(now) {
+  if (!shouldRunTicker()) {
+    sharedRingState.rafId = null;
+    sharedRingState.lastTime = 0;
+    return;
+  }
+
+  if (!sharedRingState.lastTime) {
+    sharedRingState.lastTime = now;
+  }
+
+  const dt = Math.min(now - sharedRingState.lastTime, 64);
+  sharedRingState.lastTime = now;
+  const frameScale = dt / 16.667;
+
+  if (!sharedRingState.isDragging) {
+    if (Math.abs(sharedRingState.velocity) > 0.01) {
+      sharedRingState.rotation += sharedRingState.velocity * frameScale;
+      sharedRingState.velocity *= Math.pow(0.94, frameScale);
+    } else if (
+      !sharedRingState.isHovered &&
+      !sharedRingState.prefersReducedMotion
+    ) {
+      sharedRingState.rotation += 0.11 * frameScale;
+    }
+  }
+
+  for (const sub of ringSubscribers) {
+    if (!sub.isOffscreen) {
+      applyRingFrame(sub);
+    }
+  }
+
+  sharedRingState.rafId = requestAnimationFrame(tickSharedRing);
+}
+
+function syncRingTicker() {
+  if (shouldRunTicker()) {
+    if (sharedRingState.rafId === null) {
+      sharedRingState.lastTime = performance.now();
+      sharedRingState.rafId = requestAnimationFrame(tickSharedRing);
+    }
+  } else if (sharedRingState.rafId !== null) {
+    cancelAnimationFrame(sharedRingState.rafId);
+    sharedRingState.rafId = null;
+    sharedRingState.lastTime = 0;
+  }
+}
+
+export default function Hero3DRing({ onSelectImage, isPaused = false }) {
+  const [stageConfig, setStageConfig] = useState({
+    perspective: 760,
+    radius: 1100,
+    width: 405,
+    height: 234,
+  });
+
+  const containerRef = useRef(null);
+  const slotRefs = useRef([]);
+  const subscriberRef = useRef(null);
+  const hasMovedRef = useRef(false);
+  const lastXRef = useRef(0);
+
+  const ringSlots = useMemo(() => {
+    return Array.from({ length: 15 }, (_, i) => ({
+      ...HERO_RING_ITEMS[i % HERO_RING_ITEMS.length],
+      slotKey: `ring-slot-${i}`,
+    }));
+  }, []);
+
+  const angleStep = 360 / ringSlots.length;
+
+  useEffect(() => {
+    const handleResize = () => {
+      const w = window.innerWidth;
+      if (w < 640) {
+        setStageConfig({
+          perspective: 460,
+          radius: 560,
+          width: 225,
+          height: 350,
+        });
+      } else if (w < 1024) {
+        setStageConfig({
+          perspective: 650,
+          radius: 840,
+          width: 310,
+          height: 180,
+        });
+      } else {
+        setStageConfig({
+          perspective: 760,
+          radius: 1100,
+          width: 405,
+          height: 234,
+        });
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Track reduced-motion and tab visibility changes
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    sharedRingState.prefersReducedMotion = motionQuery.matches;
+
+    const handleMotionChange = (e) => {
+      sharedRingState.prefersReducedMotion = e.matches;
+      syncRingTicker();
+    };
+
+    const handleVisibilityChange = () => {
+      sharedRingState.isDocumentHidden = document.hidden;
+      syncRingTicker();
+    };
+
+    motionQuery.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      motionQuery.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
+  // Pause ticker automatically when scrolled offscreen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (subscriberRef.current) {
+          subscriberRef.current.isOffscreen = !entry.isIntersecting;
+          if (entry.isIntersecting) {
+            applyRingFrame(subscriberRef.current);
+          }
+          syncRingTicker();
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const subscriber = {
+      slotRefs: slotRefs.current,
+      stageConfig,
+      angleStep,
+      isPaused,
+      isOffscreen: false,
+    };
+
+    subscriberRef.current = subscriber;
+    applyRingFrame(subscriber);
+    ringSubscribers.add(subscriber);
+    syncRingTicker();
+
+    return () => {
+      ringSubscribers.delete(subscriber);
+      subscriberRef.current = null;
+      syncRingTicker();
+    };
+  }, [stageConfig, angleStep, isPaused]);
+
+  const handlePointerDown = (e) => {
+    sharedRingState.isDragging = true;
+    hasMovedRef.current = false;
+    lastXRef.current = e.clientX;
+    sharedRingState.velocity = 0;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!sharedRingState.isDragging) return;
+    const deltaX = e.clientX - lastXRef.current;
+    if (Math.abs(deltaX) > 4) {
+      hasMovedRef.current = true;
+    }
+    lastXRef.current = e.clientX;
+    const angleDelta = -deltaX * 0.19;
+    sharedRingState.velocity = angleDelta;
+    sharedRingState.rotation += angleDelta;
+
+    for (const sub of ringSubscribers) {
+      applyRingFrame(sub);
+    }
+  };
+
+  const handlePointerUp = () => {
+    sharedRingState.isDragging = false;
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className="absolute inset-x-0 top-[13%] z-10 flex h-[25vh] min-h-[165px] cursor-grab items-center justify-center active:cursor-grabbing select-none sm:top-[17%] sm:h-[38vh]"
+      style={{
+        perspective: `${stageConfig.perspective}px`,
+        touchAction: "pan-y",
+        transform: "translateZ(0)",
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onPointerLeave={() => {
+        sharedRingState.isDragging = false;
+        sharedRingState.isHovered = false;
+      }}
+      onMouseEnter={() => {
+        sharedRingState.isHovered = true;
+      }}
+      onMouseLeave={() => {
+        sharedRingState.isHovered = false;
+      }}
+    >
+      <div
+        className="relative flex items-center justify-center"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {ringSlots.map((item, index) => (
+          <button
+            key={item.slotKey}
+            ref={(el) => {
+              slotRefs.current[index] = el;
+            }}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!hasMovedRef.current) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                onSelectImage({
+                  ...item,
+                  originRect: {
+                    top: rect.top,
+                    left: rect.left,
+                    width: rect.width,
+                    height: rect.height,
+                  },
+                });
+              }
+            }}
+            aria-label={`Inspect ${item.title}`}
+            className="group absolute overflow-hidden rounded-sm shadow-lg transition-shadow duration-300 hover:shadow-2xl sm:rounded-md"
+            style={{
+              width: `${stageConfig.width}px`,
+              height: `${stageConfig.height}px`,
+              backfaceVisibility: "hidden",
+            }}
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              draggable={false}
+              decoding="async"
+              onError={(e) => {
+                if (e.currentTarget.src !== CARD_FALLBACK_SVG) {
+                  e.currentTarget.src = CARD_FALLBACK_SVG;
+                }
+              }}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

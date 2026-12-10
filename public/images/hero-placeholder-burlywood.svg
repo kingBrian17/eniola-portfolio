@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1250" fill="none">
+  <defs>
+    <linearGradient id="coatGrad" x1="960" y1="580" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532D" />
+      <stop offset="100%" stop-color="#0B2E19" />
+    </linearGradient>
+    <linearGradient id="innerShirt" x1="960" y1="640" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF6F0" />
+      <stop offset="100%" stop-color="#E5DEC9" />
+    </linearGradient>
+    <linearGradient id="portraitSkin" x1="960" y1="115" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B4C35" />
+      <stop offset="100%" stop-color="#4A3322" />
+    </linearGradient>
+    <linearGradient id="stageTint" x1="960" y1="0" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532D" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="1904" height="1234" rx="28" fill="url(#stageTint)" stroke="#14532D" stroke-opacity="0.4" stroke-width="4" stroke-dasharray="18 14" />
+
+  <path d="M40 100 V40 H100" stroke="#14532D" stroke-width="5" stroke-linecap="round" />
+  <path d="M1820 40 H1880 V100" stroke="#14532D" stroke-width="5" stroke-linecap="round" />
+  <path d="M40 1150 V1210 H100" stroke="#14532D" stroke-width="5" stroke-linecap="round" />
+  <path d="M1820 1210 H1880 V1150" stroke="#14532D" stroke-width="5" stroke-linecap="round" />
+
+  <text x="960" y="76" text-anchor="middle" fill="#14532D" fill-opacity="0.85" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="5">
+    BURLYWOOD THEME PORTRAIT SLOT (1920 × 1250)
+  </text>
+
+  <path d="M80 1250 C125 910, 380 765, 725 715 L960 805 L1195 715 C1540 765, 1795 910, 1840 1250 Z" fill="url(#coatGrad)" />
+  <path d="M815 700 L960 1070 L1105 700 L1045 668 L875 668 Z" fill="url(#innerShirt)" />
+  <path d="M725 715 L960 1120 L855 678 L725 715 Z" fill="#0F3F22" />
+  <path d="M1195 715 L960 1120 L1065 678 L1195 715 Z" fill="#0F3F22" />
+  <path d="M870 520 L1050 520 L1065 720 L855 720 Z" fill="url(#portraitSkin)" />
+  <path d="M785 330 C785 185, 860 115, 960 115 C1060 115, 1135 185, 1135 330 C1135 470, 1064 560, 960 560 C856 560, 785 470, 785 330 Z" fill="url(#portraitSkin)" />
+  <path d="M778 308 C770 165, 852 92, 968 92 C1080 92, 1142 162, 1138 300 C1116 222, 1054 182, 960 182 C866 182, 798 224, 778 308 Z" fill="#1A1410" />
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1250" fill="none">
+  <defs>
+    <linearGradient id="suitGrad" x1="960" y1="580" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D3033" />
+      <stop offset="100%" stop-color="#181A1C" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="960" y1="640" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7E4DC" />
+      <stop offset="100%" stop-color="#B8B4AA" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="960" y1="115" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B9EA2" />
+      <stop offset="100%" stop-color="#76797D" />
+    </linearGradient>
+    <linearGradient id="frameTint" x1="960" y1="0" x2="960" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="8" y="8" width="1904" height="1234" rx="28" fill="url(#frameTint)" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="18 14" />
+
+  
+  <path d="M40 100 V40 H100" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+  <path d="M1820 40 H1880 V100" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+  <path d="M40 1150 V1210 H100" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+  <path d="M1820 1210 H1880 V1150" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+
+  
+  <text x="960" y="76" text-anchor="middle" fill="#FBBF24" fill-opacity="0.85" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="5">
+    ALLOCATED HERO IMAGE SPACE (1920 × 1250 • WIDE 3:2)
+  </text>
+
+  
+  <path d="M80 1250 C125 910, 380 765, 725 715 L960 805 L1195 715 C1540 765, 1795 910, 1840 1250 Z" fill="url(#suitGrad)" />
+
+  
+  <path d="M815 700 L960 1070 L1105 700 L1045 668 L875 668 Z" fill="url(#shirtGrad)" />
+
+  
+  <path d="M725 715 L960 1120 L855 678 L725 715 Z" fill="#232528" />
+  <path d="M1195 715 L960 1120 L1065 678 L1195 715 Z" fill="#232528" />
+
+  
+  <path d="M870 520 L1050 520 L1065 720 L855 720 Z" fill="url(#skinGrad)" />
+
+  
+  <path d="M785 330 C785 185, 860 115, 960 115 C1060 115, 1135 185, 1135 330 C1135 470, 1064 560, 960 560 C856 560, 785 470, 785 330 Z" fill="url(#skinGrad)" />
+
+  
+  <path d="M778 308 C770 165, 852 92, 968 92 C1080 92, 1142 162, 1138 300 C1116 222, 1054 182, 960 182 C866 182, 798 224, 778 308 Z" fill="#1C1E20" />
+</svg>
