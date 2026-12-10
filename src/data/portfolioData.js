@@ -17,7 +17,7 @@ export const PROFILE = {
   // Primary hero portrait (Ash Grey theme)
   portraitSrc: "/images/highqual1.png",
   // Alternate hero portrait (Burlywood theme)
-  portraitSrcAlt: "/images/highqual1.png",
+  portraitSrcAlt: "/images/highqual2.png",
 };
 
 export const ABOUT_BIO = {
