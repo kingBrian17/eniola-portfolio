@@ -61,7 +61,7 @@ export default function NumberedShowcase() {
               PROCESS // FROM CONCEPT TO LAUNCH
             </p>
             <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
-              How I <span className="italic text-accent-gradient">Work</span>
+              How I <span className="italic">Work</span>
             </h2>
           </div>
 

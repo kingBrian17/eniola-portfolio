@@ -91,7 +91,7 @@ export default function EducationSection() {
 
             <motion.p
               variants={itemVariants}
-              className="mt-2 font-serif text-xl italic text-accent-gradient sm:text-2xl"
+              className="mt-2 font-serif text-xl italic text-[var(--color-accent)] sm:text-2xl"
             >
               {EDUCATION.level} &mdash; {EDUCATION.degree}
             </motion.p>

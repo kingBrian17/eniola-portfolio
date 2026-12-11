@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin, Moon, Sun } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { PROFILE } from "../data/portfolioData.js";
 
 const NAV_LINKS = [
@@ -10,9 +10,8 @@ const NAV_LINKS = [
   { label: "Services", href: "#capabilities" },
 ];
 
-export default function Navbar({ onNavigate, theme, onToggleTheme }) {
+export default function Navbar({ onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const isAshTheme = theme === "ash";
 
   useEffect(() => {
     let ticking = false;
@@ -91,8 +90,8 @@ export default function Navbar({ onNavigate, theme, onToggleTheme }) {
               </div>
             </div>
 
-            {/* Zone 3: Navigation Links, Theme Switch & CTA */}
-            <div className="flex items-center justify-end gap-2.5 sm:gap-5">
+            {/* Zone 3: Navigation Links & CTA */}
+            <div className="flex items-center justify-end gap-3 sm:gap-5">
               <nav aria-label="Primary Navigation" className="hidden md:block">
                 <ul className="flex items-center gap-6 text-xs font-medium text-ink-muted">
                   {NAV_LINKS.map((link) => (
@@ -110,67 +109,15 @@ export default function Navbar({ onNavigate, theme, onToggleTheme }) {
                 </ul>
               </nav>
 
-              {/* Swapped Theme Toggle Switch: Ash Grey (Left) <-> Burlywood (Right) */}
-              <motion.button
-                type="button"
-                onClick={(e) => onToggleTheme(e)}
-                whileTap={{ scale: 0.92 }}
-                role="switch"
-                aria-checked={!isAshTheme}
-                aria-label={`Switch to ${isAshTheme ? "Burlywood" : "Ash Grey"} theme`}
-                className="relative inline-flex h-8 w-[60px] shrink-0 items-center justify-between rounded-full border border-glass-border bg-glass p-1 shadow-sm backdrop-blur-md transition-colors duration-300"
-              >
-                <motion.span
-                  layout
-                  transition={{ type: "spring", stiffness: 500, damping: 34 }}
-                  className={`pointer-events-none absolute top-1 h-6 w-6 rounded-full bg-charcoal shadow-sm ${
-                    isAshTheme ? "left-1" : "right-1"
-                  }`}
-                />
-
-                <motion.span
-                  animate={{
-                    rotate: isAshTheme ? 0 : -20,
-                    scale: isAshTheme ? 1 : 0.9,
-                  }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="relative z-10 flex h-6 w-6 items-center justify-center"
-                >
-                  <Moon
-                    className={`h-3.5 w-3.5 transition-colors duration-200 ${
-                      isAshTheme ? "text-[var(--color-badge-icon)]" : "text-ink"
-                    }`}
-                  />
-                </motion.span>
-
-                <motion.span
-                  animate={{
-                    rotate: !isAshTheme ? 0 : 25,
-                    scale: !isAshTheme ? 1 : 0.9,
-                  }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="relative z-10 flex h-6 w-6 items-center justify-center"
-                >
-                  <Sun
-                    className={`h-3.5 w-3.5 transition-colors duration-200 ${
-                      !isAshTheme
-                        ? "text-[var(--color-badge-icon)]"
-                        : "text-ink"
-                    }`}
-                  />
-                </motion.span>
-              </motion.button>
-
-              {/* Primary Contact CTA Pill */}
+              {/* Primary Contact CTA Pill (Mobile-balanced, no arrow) */}
               <motion.a
                 href="#contact"
                 onClick={(e) => onNavigate(e, "#contact")}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-3.5 py-2 text-[11px] font-semibold tracking-wide text-ink-light shadow-sm transition-colors hover:bg-charcoal-soft sm:px-4"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-charcoal px-4 py-2 text-xs font-semibold leading-none tracking-wide text-ink-light shadow-sm transition-colors hover:bg-charcoal-soft sm:px-5 sm:py-2.5"
               >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                Let&apos;s Talk
               </motion.a>
             </div>
           </div>

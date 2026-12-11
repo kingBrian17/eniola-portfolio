@@ -23,8 +23,7 @@ export default function ExperienceSection() {
               <span>INDUSTRY &amp; TECHNICAL EXPERIENCE</span>
             </div>
             <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
-              Practical{" "}
-              <span className="italic text-accent-gradient">Experience</span>
+              Practical <span className="italic">Experience</span>
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-ink-muted sm:text-sm">

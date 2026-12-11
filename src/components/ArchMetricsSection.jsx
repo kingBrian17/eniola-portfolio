@@ -168,22 +168,23 @@ export default function ArchMetricsSection() {
     ease: [0.22, 1, 0.36, 1],
   };
 
+  // Wider arch with proportional curve radius so text sits below the dome and never clips
   const animatedArchGeometry = isMobile
     ? {
-        width: "82vw",
-        height: "44svh",
-        y: "-17svh",
-        borderTopLeftRadius: 220,
-        borderTopRightRadius: 220,
+        width: "90vw",
+        height: "52svh",
+        y: "-15svh",
+        borderTopLeftRadius: 175,
+        borderTopRightRadius: 175,
         borderBottomLeftRadius: 16,
         borderBottomRightRadius: 16,
       }
     : {
-        width: "360px",
-        height: "500px",
+        width: "375px",
+        height: "510px",
         y: "0px",
-        borderTopLeftRadius: 240,
-        borderTopRightRadius: 240,
+        borderTopLeftRadius: 190,
+        borderTopRightRadius: 190,
         borderBottomLeftRadius: 18,
         borderBottomRightRadius: 18,
       };
@@ -238,7 +239,7 @@ export default function ArchMetricsSection() {
           preserveAspectRatio="none"
         >
           <motion.path
-            d="M 415 255 L 350 195 L 285 195"
+            d="M 412 255 L 350 195 L 285 195"
             stroke="var(--color-ash-mid)"
             strokeWidth="1"
             initial={{ pathLength: 0 }}
@@ -250,7 +251,7 @@ export default function ArchMetricsSection() {
             }}
           />
           <motion.path
-            d="M 785 265 L 845 210 L 915 210"
+            d="M 788 265 L 845 210 L 915 210"
             stroke="var(--color-ash-mid)"
             strokeWidth="1"
             initial={{ pathLength: 0 }}
@@ -262,7 +263,7 @@ export default function ArchMetricsSection() {
             }}
           />
           <motion.path
-            d="M 415 510 L 355 565 L 285 565"
+            d="M 412 510 L 355 565 L 285 565"
             stroke="var(--color-ash-mid)"
             strokeWidth="1"
             initial={{ pathLength: 0 }}
@@ -274,7 +275,7 @@ export default function ArchMetricsSection() {
             }}
           />
           <motion.path
-            d="M 785 525 L 840 585 L 915 585"
+            d="M 788 525 L 840 585 L 915 585"
             stroke="var(--color-ash-mid)"
             strokeWidth="1"
             initial={{ pathLength: 0 }}
@@ -298,7 +299,7 @@ export default function ArchMetricsSection() {
             "linear-gradient(165deg, var(--color-ash-charcoal-soft) 0%, var(--color-ash-charcoal) 68%)",
           willChange: "transform, width, height, border-radius",
         }}
-        className="relative z-10 flex flex-col items-center justify-center overflow-hidden px-6 text-center shadow-2xl"
+        className="relative z-10 flex flex-col items-center justify-center overflow-hidden px-6 pt-14 pb-6 text-center shadow-2xl sm:px-8 sm:pt-16 sm:pb-8"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-10"
@@ -309,12 +310,12 @@ export default function ArchMetricsSection() {
         />
 
         <motion.div
-          initial={{ scale: 1.04 }}
-          animate={hasAnimated ? { scale: 0.94 } : { scale: 1.04 }}
+          initial={{ scale: 1.02 }}
+          animate={hasAnimated ? { scale: 0.96 } : { scale: 1.02 }}
           transition={archTransition}
-          className="relative z-10 mx-auto max-w-[275px]"
+          className="relative z-10 mx-auto w-full max-w-[295px]"
         >
-          <p className="text-[9px] font-medium uppercase tracking-[0.24em] text-ink-light-muted sm:text-[10px]">
+          <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-ink-light-muted sm:text-[10px] sm:tracking-[0.22em]">
             WEB DEVELOPER &amp; DESIGNER
           </p>
           <h2 className="mt-2 font-serif text-2xl font-normal leading-[1.12] text-ink-light sm:mt-3 sm:text-4xl">
@@ -328,21 +329,6 @@ export default function ArchMetricsSection() {
             {PROFILE.bio} Every layout, interaction, and line of code is built
             to turn visitors into lasting customers.
           </p>
-
-          <svg
-            viewBox="0 0 180 48"
-            className="mx-auto mt-3 h-6 w-24 text-ink-light sm:mt-5 sm:h-8 sm:w-32"
-            fill="none"
-            aria-label="Eniola signature"
-          >
-            <path
-              d="M12 34 C22 12, 36 10, 32 26 C28 38, 18 36, 28 28 C38 20, 48 22, 46 31 C45 36, 54 32, 60 24 C64 19, 66 33, 72 31 C79 29, 86 14, 90 12 C92 11, 84 35, 92 33 C99 31, 104 23, 110 24 C115 25, 114 33, 122 31 C130 29, 142 21, 166 25"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
         </motion.div>
       </motion.div>
 

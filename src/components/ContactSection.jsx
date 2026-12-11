@@ -25,7 +25,14 @@ const QUICK_SCOPES = [
 export default function ContactSection({ formState, onFormChange }) {
   const [watTime, setWatTime] = useState("");
   const [copyStatus, setCopyStatus] = useState("idle"); // "idle" | "copied" | "error"
+  const [errors, setErrors] = useState({});
+  const [formNotice, setFormNotice] = useState("");
   const copyTimerRef = useRef(null);
+
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
+  const subjectRef = useRef(null);
+  const messageRef = useRef(null);
 
   const name = formState?.name ?? "";
   const email = formState?.email ?? "";
@@ -35,6 +42,16 @@ export default function ContactSection({ formState, onFormChange }) {
   const updateField = (field, value) => {
     if (onFormChange) {
       onFormChange((prev) => ({ ...prev, [field]: value }));
+    }
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+    if (formNotice) {
+      setFormNotice("");
     }
   };
 
@@ -86,21 +103,53 @@ export default function ContactSection({ formState, onFormChange }) {
     }, 2200);
   };
 
+  const validateFields = () => {
+    const nextErrors = {};
+
+    if (!name.trim()) {
+      nextErrors.name = "Please enter your name.";
+    }
+    if (!email.trim()) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!subject.trim()) {
+      nextErrors.subject = "Please enter or select a project scope.";
+    }
+    if (!message.trim()) {
+      nextErrors.message = "Please enter your project details.";
+    }
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFormNotice("Please fill in all required fields before sending.");
+      if (nextErrors.name) nameRef.current?.focus();
+      else if (nextErrors.email) emailRef.current?.focus();
+      else if (nextErrors.subject) subjectRef.current?.focus();
+      else if (nextErrors.message) messageRef.current?.focus();
+      return false;
+    }
+
+    setFormNotice("");
+    return true;
+  };
+
   const buildFormattedBody = () => {
     return [
-      `Name: ${name || "Prospective Client"}`,
-      email ? `Email: ${email}` : null,
-      `Scope: ${subject}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Scope: ${subject.trim()}`,
       "",
-      message ||
-        "Hi Eniola, I'd like to discuss a web design and development project.",
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
+      message.trim(),
+    ].join("\n");
   };
 
   const handleSendWhatsApp = (e) => {
     e.preventDefault();
+    if (!validateFields()) return;
+
     const text = encodeURIComponent(buildFormattedBody());
     window.open(
       `https://wa.me/2347065024196?text=${text}`,
@@ -109,11 +158,23 @@ export default function ContactSection({ formState, onFormChange }) {
     );
   };
 
-  const handleSendEmail = () => {
-    const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject}`);
+  const handleSendEmail = (e) => {
+    e.preventDefault();
+    if (!validateFields()) return;
+
+    const mailSubject = encodeURIComponent(
+      `[Portfolio Inquiry] ${subject.trim()}`,
+    );
     const mailBody = encodeURIComponent(buildFormattedBody());
     window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
   };
+
+  const getInputClassName = (hasError) =>
+    `mt-1.5 w-full rounded-xl border bg-charcoal px-4 py-3 text-xs text-ink-light placeholder:text-ink-light-muted/65 outline-none transition-colors sm:text-sm ${
+      hasError
+        ? "border-red-400 focus:border-red-400"
+        : "border-glass-border focus:border-[var(--color-accent)]"
+    }`;
 
   return (
     <section
@@ -276,6 +337,7 @@ export default function ContactSection({ formState, onFormChange }) {
 
           {/* Right Column: Interactive Message Inquiry Composer */}
           <motion.form
+            noValidate
             onSubmit={handleSendWhatsApp}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -296,6 +358,16 @@ export default function ContactSection({ formState, onFormChange }) {
               </span>
             </div>
 
+            {formNotice && (
+              <div
+                role="alert"
+                className="mt-4 flex items-center gap-2 rounded-xl border border-red-400/50 bg-charcoal px-4 py-3 text-xs font-medium text-red-300"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+                <span>{formNotice}</span>
+              </div>
+            )}
+
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -305,14 +377,21 @@ export default function ContactSection({ formState, onFormChange }) {
                   Your Name *
                 </label>
                 <input
+                  ref={nameRef}
                   id="inquiry-name"
                   type="text"
                   required
                   value={name}
                   onChange={(e) => updateField("name", e.target.value)}
                   placeholder="Alex Smith"
-                  className="mt-1.5 w-full rounded-xl border border-glass-border bg-cream-card/70 px-4 py-3 text-xs text-ink placeholder:text-ink-muted/60 focus:border-[var(--color-accent)] sm:text-sm"
+                  style={{ colorScheme: "dark" }}
+                  className={getInputClassName(Boolean(errors.name))}
                 />
+                {errors.name && (
+                  <p className="mt-1 text-[11px] font-medium text-red-500">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -323,14 +402,21 @@ export default function ContactSection({ formState, onFormChange }) {
                   Your Email *
                 </label>
                 <input
+                  ref={emailRef}
                   id="inquiry-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => updateField("email", e.target.value)}
                   placeholder="alex@company.com"
-                  className="mt-1.5 w-full rounded-xl border border-glass-border bg-cream-card/70 px-4 py-3 text-xs text-ink placeholder:text-ink-muted/60 focus:border-[var(--color-accent)] sm:text-sm"
+                  style={{ colorScheme: "dark" }}
+                  className={getInputClassName(Boolean(errors.email))}
                 />
+                {errors.email && (
+                  <p className="mt-1 text-[11px] font-medium text-red-500">
+                    {errors.email}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -339,15 +425,23 @@ export default function ContactSection({ formState, onFormChange }) {
                 htmlFor="inquiry-subject"
                 className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted"
               >
-                Subject / Scope
+                Subject / Scope *
               </label>
               <input
+                ref={subjectRef}
                 id="inquiry-subject"
                 type="text"
+                required
                 value={subject}
                 onChange={(e) => updateField("subject", e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-glass-border bg-cream-card/70 px-4 py-3 text-xs text-ink focus:border-[var(--color-accent)] sm:text-sm"
+                style={{ colorScheme: "dark" }}
+                className={getInputClassName(Boolean(errors.subject))}
               />
+              {errors.subject && (
+                <p className="mt-1 text-[11px] font-medium text-red-500">
+                  {errors.subject}
+                </p>
+              )}
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {QUICK_SCOPES.map((scope) => (
                   <button
@@ -374,14 +468,21 @@ export default function ContactSection({ formState, onFormChange }) {
                 Message *
               </label>
               <textarea
+                ref={messageRef}
                 id="inquiry-message"
                 rows={4}
                 required
                 value={message}
                 onChange={(e) => updateField("message", e.target.value)}
                 placeholder="Tell me about your project timeline, features, or business goals..."
-                className="mt-1.5 w-full resize-none rounded-xl border border-glass-border bg-cream-card/70 px-4 py-3 text-xs leading-relaxed text-ink placeholder:text-ink-muted/60 focus:border-[var(--color-accent)] sm:text-sm"
+                style={{ colorScheme: "dark" }}
+                className={`resize-none leading-relaxed ${getInputClassName(Boolean(errors.message))}`}
               />
+              {errors.message && (
+                <p className="mt-1 text-[11px] font-medium text-red-500">
+                  {errors.message}
+                </p>
+              )}
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

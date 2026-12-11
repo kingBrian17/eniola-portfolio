@@ -26,9 +26,7 @@ export default function AboutBioSection({ onNavigate }) {
 
             <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-5xl">
               {ABOUT_BIO.headlineLead}{" "}
-              <span className="italic text-accent-gradient">
-                {ABOUT_BIO.headlineAccent}
-              </span>
+              <span className="italic">{ABOUT_BIO.headlineAccent}</span>
             </h2>
 
             <div className="mt-6 space-y-4 text-xs leading-relaxed text-ink-muted sm:text-sm md:text-[15px]">
@@ -37,26 +35,12 @@ export default function AboutBioSection({ onNavigate }) {
               ))}
             </div>
 
-            {/* Signature & Action Row */}
+            {/* Name & Action Row (Signature removed) */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-ash-line/80 pt-6">
               <div>
                 <p className="font-serif text-lg font-medium text-ink">
                   {PROFILE.fullName}
                 </p>
-                <svg
-                  viewBox="0 0 180 48"
-                  className="mt-1 h-8 w-32 text-[var(--color-accent)]"
-                  fill="none"
-                  aria-label="Eniola signature"
-                >
-                  <path
-                    d="M12 34 C22 12, 36 10, 32 26 C28 38, 18 36, 28 28 C38 20, 48 22, 46 31 C45 36, 54 32, 60 24 C64 19, 66 33, 72 31 C79 29, 86 14, 90 12 C92 11, 84 35, 92 33 C99 31, 104 23, 110 24 C115 25, 114 33, 122 31 C130 29, 142 21, 166 25"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </div>
 
               <motion.a
@@ -72,8 +56,8 @@ export default function AboutBioSection({ onNavigate }) {
             </div>
           </motion.div>
 
-          {/* Right Column: 3 Snapshot Pillars */}
-          <div className="flex flex-col justify-center gap-4 lg:col-span-5">
+          {/* Right Column: 3 Snapshot Pillars (Hidden on mobile, shown on tablet & desktop) */}
+          <div className="hidden flex-col justify-center gap-4 md:flex lg:col-span-5">
             {ABOUT_BIO.pillars.map((pillar, idx) => (
               <motion.div
                 key={pillar.label}

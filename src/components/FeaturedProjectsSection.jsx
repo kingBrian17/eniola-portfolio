@@ -34,8 +34,7 @@ export default function FeaturedProjectsSection({ onSelectImage }) {
               SELECTED WORKS // TAP ANY PROJECT TO EXPAND
             </p>
             <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
-              Featured{" "}
-              <span className="italic text-accent-gradient">Projects</span>
+              Featured <span className="italic">Projects</span>
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-ink-muted sm:text-sm">

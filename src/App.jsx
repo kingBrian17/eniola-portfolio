@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import React, { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import {
   motion,
@@ -23,10 +22,9 @@ import FloatingQuickDock from "./components/FloatingQuickDock.jsx";
 import ImageZoomModal from "./components/ImageZoomModal.jsx";
 import Footer from "./components/Footer.jsx";
 import { PROFILE } from "./data/portfolioData.js";
-import { applyTheme, DEFAULT_THEME } from "./theme/themeConfig.js";
+import { applyTheme } from "./theme/themeConfig.js";
 
 const HERO_IMAGE_SIZE = {
-  mobileHeight: "70svh",
   tabletHeight: "86svh",
   desktopHeight: "92svh",
 };
@@ -37,9 +35,12 @@ const PORTRAIT_FALLBACK_SVG =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none"><circle cx="300" cy="240" r="110" fill="#1E2022" fill-opacity="0.35"/><path d="M110 800 C130 560, 210 470, 300 470 C390 470, 470 560, 490 800 Z" fill="#1E2022" fill-opacity="0.45"/></svg>`,
   );
 
+if (typeof document !== "undefined") {
+  applyTheme("ash");
+}
+
 export default function App() {
   const [selectedImage, setSelectedImage] = useState(null);
-  const [theme, setTheme] = useState(DEFAULT_THEME);
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -48,7 +49,6 @@ export default function App() {
   });
 
   const lenisRef = useRef(null);
-  const activeTransitionRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -63,6 +63,10 @@ export default function App() {
   const smoothPointerY = useSpring(pointerY, { stiffness: 160, damping: 28 });
 
   useEffect(() => {
+    applyTheme("ash");
+  }, []);
+
+  useEffect(() => {
     const handlePointerMove = (e) => {
       if (e.pointerType === "mouse") {
         pointerX.set(e.clientX - 220);
@@ -74,63 +78,6 @@ export default function App() {
     });
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, [pointerX, pointerY]);
-
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  // Lag-free 3-second GPU right-to-left wipe across mobile and desktop
-  const handleToggleTheme = useCallback(() => {
-    const nextTheme = theme === "ash" ? "cream" : "ash";
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (!document.startViewTransition || prefersReducedMotion) {
-      applyTheme(nextTheme);
-      setTheme(nextTheme);
-      return;
-    }
-
-    if (activeTransitionRef.current) {
-      try {
-        activeTransitionRef.current.skipTransition();
-      } catch {
-        // Ignore if already finished
-      }
-    }
-
-    const transition = document.startViewTransition(() => {
-      flushSync(() => {
-        applyTheme(nextTheme);
-        setTheme(nextTheme);
-      });
-    });
-
-    activeTransitionRef.current = transition;
-
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: ["inset(0 0 0 100%)", "inset(0 0 0 0%)"],
-          },
-          {
-            duration: 3000,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      })
-      .catch(() => {});
-
-    transition.finished.finally(() => {
-      if (activeTransitionRef.current === transition) {
-        activeTransitionRef.current = null;
-      }
-    });
-  }, [theme]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -193,7 +140,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        data-theme={theme}
+        data-theme="ash"
         className="relative min-h-screen overflow-x-hidden bg-cream text-ink selection:bg-charcoal selection:text-ink-light"
       >
         {/* Keyboard Skip-to-Content Link */}
@@ -227,11 +174,7 @@ export default function App() {
         />
 
         {/* Refined Floating Glass Navbar */}
-        <Navbar
-          onNavigate={handleAnchorClick}
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-        />
+        <Navbar onNavigate={handleAnchorClick} />
 
         <main id="main-content">
           {/* 1. HERO LANDING SECTION */}
@@ -244,17 +187,16 @@ export default function App() {
             {/* Layer 1 (z-10): 360° Panoramic Banner */}
             <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
 
-            {/* Layer 2 (z-20): Centered Theme-Reactive Hero Portraits */}
+            {/* Layer 2 (z-20): Centered Hero Portrait (PC / Tablet only, hidden on mobile) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               style={{
-                "--hero-h-mobile": HERO_IMAGE_SIZE.mobileHeight,
                 "--hero-h-tablet": HERO_IMAGE_SIZE.tabletHeight,
                 "--hero-h-desktop": HERO_IMAGE_SIZE.desktopHeight,
               }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[var(--hero-h-mobile)] transform-gpu sm:h-[var(--hero-h-tablet)] md:h-[var(--hero-h-desktop)]"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[var(--hero-h-tablet)] transform-gpu md:block lg:h-[var(--hero-h-desktop)]"
             >
               <img
                 src={PROFILE.portraitSrc}
@@ -262,25 +204,11 @@ export default function App() {
                 draggable={false}
                 decoding="sync"
                 onError={handlePortraitError}
-                className={`absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom select-none ${
-                  theme === "ash" ? "opacity-100" : "opacity-0"
-                }`}
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom select-none"
               />
-              {PROFILE.portraitSrcAlt && (
-                <img
-                  src={PROFILE.portraitSrcAlt}
-                  alt={PROFILE.fullName}
-                  draggable={false}
-                  decoding="sync"
-                  onError={handlePortraitError}
-                  className={`absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom select-none ${
-                    theme === "cream" ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              )}
             </motion.div>
 
-            {/* Layer 3 (z-30): Bottom Hero Typography */}
+            {/* Layer 3 (z-30): Bottom Hero Typography (Signature removed) */}
             <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-3 px-5 sm:px-8 md:flex-row md:items-end md:px-12">
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
@@ -312,20 +240,6 @@ export default function App() {
                 <p className="text-[13px] leading-relaxed text-ink">
                   &ldquo;{PROFILE.bio}&rdquo;
                 </p>
-                <svg
-                  viewBox="0 0 180 48"
-                  className="mt-2 h-9 w-36 text-[var(--color-accent)]"
-                  fill="none"
-                  aria-label="Eniola signature"
-                >
-                  <path
-                    d="M12 34 C22 12, 36 10, 32 26 C28 38, 18 36, 28 28 C38 20, 48 22, 46 31 C45 36, 54 32, 60 24 C64 19, 66 33, 72 31 C79 29, 86 14, 90 12 C92 11, 84 35, 92 33 C99 31, 104 23, 110 24 C115 25, 114 33, 122 31 C130 29, 142 21, 166 25"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </motion.div>
             </div>
           </section>

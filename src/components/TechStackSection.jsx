@@ -1,5 +1,10 @@
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+} from "framer-motion";
 import {
   Code2,
   Cpu,
@@ -80,19 +85,62 @@ function TechCard({ item, stacked = false, index = 0 }) {
     <motion.div
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.96 }}
-      className="group mx-2 flex cursor-pointer items-center gap-3.5 rounded-2xl border border-glass-border bg-glass px-4 py-3.5 shadow-sm backdrop-blur-md transition-shadow duration-300 hover:border-[var(--color-accent)]/60 hover:shadow-md"
+      className="group mx-2 flex shrink-0 cursor-pointer items-center gap-3.5 rounded-2xl border border-glass-border bg-glass px-4 py-3.5 shadow-sm backdrop-blur-md transition-shadow duration-300 hover:border-[var(--color-accent)]/60 hover:shadow-md"
     >
       {cardInner}
     </motion.div>
   );
 }
 
+function SeamlessMarqueeRow({
+  items,
+  direction = "left",
+  isPaused,
+  speed = 2.4,
+}) {
+  const x = useMotionValue(direction === "left" ? "0%" : "-50%");
+  const progressRef = useRef(direction === "left" ? 0 : 50);
+
+  useAnimationFrame((_, delta) => {
+    if (isPaused) return;
+
+    // Clamped delta prevents jumps if the user switches browser tabs
+    const safeDelta = Math.min(delta, 50) / 1000;
+
+    if (direction === "left") {
+      progressRef.current += speed * safeDelta;
+      if (progressRef.current >= 50) {
+        progressRef.current -= 50;
+      }
+    } else {
+      progressRef.current -= speed * safeDelta;
+      if (progressRef.current <= 0) {
+        progressRef.current += 50;
+      }
+    }
+
+    x.set(`-${progressRef.current}%`);
+  });
+
+  return (
+    <div className="overflow-hidden">
+      <motion.div style={{ x }} className="flex w-max will-change-transform">
+        {[...items, ...items].map((item, idx) => (
+          <TechCard key={`${direction}-${item.name}-${idx}`} item={item} />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 export default function TechStackSection() {
   const [isStacked, setIsStacked] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isTouchPaused, setIsTouchPaused] = useState(false);
 
   const topRow = TECH_STACK.slice(0, 6);
   const bottomRow = TECH_STACK.slice(6);
+  const isPaused = isHovered || isTouchPaused;
 
   return (
     <section
@@ -112,8 +160,7 @@ export default function TechStackSection() {
               TECH STACK // CORE REGISTER
             </p>
             <h2 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-              Tools &amp;{" "}
-              <span className="italic text-accent-gradient">Technologies</span>
+              Tools &amp; <span className="italic">Technologies</span>
             </h2>
           </div>
 
@@ -177,13 +224,14 @@ export default function TechStackSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.18 } }}
-            data-paused={isTouchPaused}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             onPointerDown={() => setIsTouchPaused(true)}
             onPointerUp={() => setIsTouchPaused(false)}
             onPointerCancel={() => setIsTouchPaused(false)}
             onPointerLeave={() => setIsTouchPaused(false)}
             style={{ contain: "layout paint" }}
-            className="marquee-wrapper relative space-y-4 transform-gpu"
+            className="relative space-y-4 transform-gpu"
           >
             <div
               className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24"
@@ -200,17 +248,19 @@ export default function TechStackSection() {
               }}
             />
 
-            <div className="animate-marquee-left">
-              {[...topRow, ...topRow, ...topRow].map((item, idx) => (
-                <TechCard key={`row1-${item.name}-${idx}`} item={item} />
-              ))}
-            </div>
+            <SeamlessMarqueeRow
+              items={topRow}
+              direction="left"
+              isPaused={isPaused}
+              speed={2.4}
+            />
 
-            <div className="animate-marquee-right">
-              {[...bottomRow, ...bottomRow, ...bottomRow].map((item, idx) => (
-                <TechCard key={`row2-${item.name}-${idx}`} item={item} />
-              ))}
-            </div>
+            <SeamlessMarqueeRow
+              items={bottomRow}
+              direction="right"
+              isPaused={isPaused}
+              speed={2.2}
+            />
           </motion.div>
         )}
       </AnimatePresence>
