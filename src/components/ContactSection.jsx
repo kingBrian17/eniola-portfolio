@@ -36,7 +36,7 @@ export default function ContactSection({ formState, onFormChange }) {
 
   const name = formState?.name ?? "";
   const email = formState?.email ?? "";
-  const subject = formState?.subject ?? "New Website / Web App Build";
+  const subject = formState?.subject ?? "";
   const message = formState?.message ?? "";
 
   const updateField = (field, value) => {
@@ -434,6 +434,7 @@ export default function ContactSection({ formState, onFormChange }) {
                 required
                 value={subject}
                 onChange={(e) => updateField("subject", e.target.value)}
+                placeholder="Select a scope below or type your own..."
                 style={{ colorScheme: "dark" }}
                 className={getInputClassName(Boolean(errors.subject))}
               />

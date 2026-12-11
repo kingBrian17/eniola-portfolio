@@ -14,7 +14,6 @@ import FeaturedProjectsSection from "./components/FeaturedProjectsSection.jsx";
 import TechStackSection from "./components/TechStackSection.jsx";
 import AboutBioSection from "./components/AboutBioSection.jsx";
 import ExperienceSection from "./components/ExperienceSection.jsx";
-import EducationSection from "./components/EducationSection.jsx";
 import CapabilitiesSection from "./components/CapabilitiesSection.jsx";
 import NumberedShowcase from "./components/NumberedShowcase.jsx";
 import ContactSection from "./components/ContactSection.jsx";
@@ -62,7 +61,7 @@ export default function App() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
-    subject: "New Website / Web App Build",
+    subject: "",
     message: "",
   });
 
@@ -302,12 +301,11 @@ export default function App() {
           {/* 4. TECH STACK MARQUEE */}
           <TechStackSection />
 
-          {/* 5. ABOUT ME / BIO */}
+          {/* 5. ABOUT ME / BIO & ACADEMIC BACKGROUND */}
           <AboutBioSection onNavigate={handleAnchorClick} />
 
-          {/* 6. PRACTICAL EXPERIENCE & EDUCATION */}
+          {/* 6. PRACTICAL EXPERIENCE */}
           <ExperienceSection />
-          <EducationSection />
 
           {/* 7. HOW I CAN HELP YOU */}
           <CapabilitiesSection onPrefillInquiry={handlePrefillInquiry} />

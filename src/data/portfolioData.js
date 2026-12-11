@@ -5,7 +5,7 @@ export const PROFILE = {
   location: "Ibadan City, Nigeria",
   timezone: "Africa/Lagos",
   availability: "Available for new projects",
-  bio: "I help businesses elevate their online presence",
+  bio: "",
   bioLead: "I help businesses ",
   bioHighlight: "elevate their online presence",
   archHeadline: "Sites that elevate\nyour brand",
@@ -238,7 +238,8 @@ export const FEATURED_PROJECTS = [
     index: "02",
     title: "Abike Atelier & Fabrics",
     role: "E-Commerce Storefront & Order Flow",
-    year: "2026",
+    year: "In Progress",
+    status: "In Progress",
     summary:
       "Bespoke fabric retail and tailoring showcase engineered for high-converting catalog browsing, custom measurement requests, and instant WhatsApp order checkout.",
     highlights: [
@@ -256,7 +257,8 @@ export const FEATURED_PROJECTS = [
     index: "03",
     title: "My Hub Academic Suite",
     role: "Cross-Platform Mobile & UI System",
-    year: "2026",
+    year: "In Progress",
+    status: "In Progress",
     summary:
       "Student productivity companion unifying lecture timetables, assignment deadlines, and an interactive CGPA calculator inside an adaptive light/dark interface.",
     highlights: [
