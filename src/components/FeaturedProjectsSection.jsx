@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Clock, Plus } from "lucide-react";
 import { FEATURED_PROJECTS } from "../data/portfolioData.js";
 
 const PROJECT_FALLBACK_SVG =
@@ -46,6 +46,10 @@ export default function FeaturedProjectsSection({ onSelectImage }) {
         <div className="space-y-4">
           {FEATURED_PROJECTS.map((project, idx) => {
             const isOpen = openId === project.id;
+            const isInProgress =
+              project.status === "In Progress" ||
+              project.year?.toLowerCase() === "in progress";
+            const isLiveUrl = project.liveUrl?.startsWith("http");
 
             return (
               <motion.div
@@ -75,14 +79,28 @@ export default function FeaturedProjectsSection({ onSelectImage }) {
                       [{project.index}]
                     </span>
                     <div>
-                      <h3 className="font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
-                        {project.title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
+                          {project.title}
+                        </h3>
+                        {isInProgress && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)]/40 bg-cream-card/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-accent)]" />
+                            <span>In Progress</span>
+                          </span>
+                        )}
+                      </div>
                       <p className="mt-0.5 text-[11px] font-medium text-ink-muted sm:text-xs">
-                        {project.role} &bull;{" "}
-                        <span className="text-[var(--color-accent)]">
-                          {project.year}
-                        </span>
+                        {project.role}
+                        {!isInProgress && project.year && (
+                          <>
+                            {" "}
+                            &bull;{" "}
+                            <span className="text-[var(--color-accent)]">
+                              {project.year}
+                            </span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -202,29 +220,24 @@ export default function FeaturedProjectsSection({ onSelectImage }) {
                               ))}
                             </div>
 
-                            <motion.a
-                              whileHover={{ scale: 1.03 }}
-                              whileTap={{ scale: 0.97 }}
-                              href={project.liveUrl}
-                              target={
-                                project.liveUrl.startsWith("http")
-                                  ? "_blank"
-                                  : undefined
-                              }
-                              rel={
-                                project.liveUrl.startsWith("http")
-                                  ? "noopener noreferrer"
-                                  : undefined
-                              }
-                              className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-[11px] font-semibold text-[var(--color-badge-icon)] shadow-sm transition-colors hover:bg-charcoal-soft"
-                            >
-                              <span>
-                                {project.liveUrl.startsWith("http")
-                                  ? "Visit Live Site"
-                                  : "Request Walkthrough"}
+                            {isInProgress || !isLiveUrl ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)]/40 bg-charcoal px-4 py-2 text-[11px] font-semibold text-[var(--color-badge-icon)] shadow-sm">
+                                <Clock className="h-3.5 w-3.5 text-[var(--color-accent)]" />
+                                <span>In Progress</span>
                               </span>
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </motion.a>
+                            ) : (
+                              <motion.a
+                                whileHover={{ scale: 1.03 }}
+                                whileTap={{ scale: 0.97 }}
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-[11px] font-semibold text-[var(--color-badge-icon)] shadow-sm transition-colors hover:bg-charcoal-soft"
+                              >
+                                <span>Visit Live Site</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </motion.a>
+                            )}
                           </div>
                         </div>
                       </div>

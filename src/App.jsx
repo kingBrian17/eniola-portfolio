@@ -200,12 +200,17 @@ export default function App() {
           <section
             id="top"
             style={{ backgroundImage: "var(--bg-page-gradient)" }}
-            className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-cream pb-6 sm:pb-9 md:pb-11"
+            className="relative flex h-[100svh] min-h-[600px] w-full flex-col justify-between overflow-hidden bg-cream pb-7 sm:pb-9 md:pb-11"
           >
-            <div className="h-24 md:h-24" aria-hidden="true" />
+            <div className="h-20 shrink-0 md:h-24" aria-hidden="true" />
 
-            {/* Layer 1 (z-10): 360° Panoramic Banner */}
-            <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
+            {/* Layer 1 (z-10): 360° Panoramic Banner + Mobile Interaction Hint */}
+            <div className="relative z-10 flex w-full flex-col items-center">
+              <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
+              <p className="mt-2.5 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-ink/55 md:hidden">
+                Swipe 360° reel or tap a card
+              </p>
+            </div>
 
             {/* Layer 2 (z-20): Centered Hero Portrait — Fades in 1st */}
             <motion.div
@@ -241,6 +246,18 @@ export default function App() {
                 animate={HERO_LEFT_ENTRANCE.animate}
                 transition={HERO_LEFT_ENTRANCE.transition}
               >
+                {/* Compact Mobile Availability Pill */}
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-charcoal/65 px-3 py-1 text-[10px] font-medium tracking-wide text-ink-light backdrop-blur-md md:hidden">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-status" />
+                  </span>
+                  <span>
+                    {PROFILE.availability || "Available for new projects"}{" "}
+                    &bull; Ibadan, NG
+                  </span>
+                </div>
+
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink-muted sm:text-[11px]">
                   HI, I&apos;M {cleanBrandName.toUpperCase()}
                 </p>
@@ -250,13 +267,26 @@ export default function App() {
                   <span className="block italic text-ink">&amp; Designer</span>
                 </h1>
 
+                {/* Mobile Bio Quote (Restores desktop context on small screens) */}
+                <p className="mt-3 max-w-[300px] text-[13px] leading-relaxed text-ink/90 md:hidden">
+                  &ldquo;{PROFILE.bioLead}
+                  <span
+                    style={{ color: "var(--color-badge-icon)" }}
+                    className="font-medium"
+                  >
+                    {PROFILE.bioHighlight}
+                  </span>
+                  &rdquo;
+                </p>
+
                 <div className="mt-4 sm:mt-5">
                   <motion.a
                     href="#contact"
                     onClick={(e) => handleAnchorClick(e, "#contact")}
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold leading-none tracking-wide text-ink-light shadow-md transition-colors hover:bg-charcoal-soft"
+                    style={{ backgroundColor: "var(--color-badge-icon)" }}
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/20 px-6 py-2.5 text-xs font-semibold leading-none tracking-wide text-charcoal shadow-lg transition-all hover:brightness-105"
                   >
                     Let&apos;s Talk
                   </motion.a>
@@ -302,7 +332,7 @@ export default function App() {
           <TechStackSection />
 
           {/* 5. ABOUT ME / BIO & ACADEMIC BACKGROUND */}
-          <AboutBioSection onNavigate={handleAnchorClick} />
+          <AboutBioSection />
 
           {/* 6. PRACTICAL EXPERIENCE */}
           <ExperienceSection />

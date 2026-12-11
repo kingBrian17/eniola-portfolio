@@ -7,7 +7,7 @@ import { ABOUT_BIO, EDUCATION, PROFILE } from "../data/portfolioData.js";
 // MOBILE ABOUT PORTRAIT (Paste your image path below when ready)
 // Example: const MOBILE_BIO_PORTRAIT_SRC = "/images/my-portrait.png";
 // ============================================================
-const MOBILE_BIO_PORTRAIT_SRC = "/images/bio-pic.jpg";
+const MOBILE_BIO_PORTRAIT_SRC = "/public/images/bio-pic.jpg"; // <-- Update this path to your portrait image
 
 export default function AboutBioSection() {
   const [logoError, setLogoError] = useState(false);
