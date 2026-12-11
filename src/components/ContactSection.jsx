@@ -170,7 +170,7 @@ export default function ContactSection({ formState, onFormChange }) {
   };
 
   const getInputClassName = (hasError) =>
-    `mt-1.5 w-full rounded-xl border bg-charcoal px-4 py-3 text-xs text-ink-light placeholder:text-ink-light-muted/65 outline-none transition-colors sm:text-sm ${
+    `mt-1 w-full rounded-xl border bg-charcoal px-3.5 py-2.5 text-xs text-ink-light placeholder:text-ink-light-muted/65 outline-none transition-colors sm:text-sm ${
       hasError
         ? "border-red-400 focus:border-red-400"
         : "border-glass-border focus:border-[var(--color-accent)]"
@@ -179,69 +179,68 @@ export default function ContactSection({ formState, onFormChange }) {
   return (
     <section
       id="contact"
-      className="relative w-full border-t border-ash-line bg-cream py-20 md:py-28"
+      className="relative w-full border-t border-ash-line bg-cream py-12 md:py-16"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8 md:px-12">
-        {/* Top Availability Banner */}
+        {/* Compact Top Availability Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 flex flex-col justify-between gap-4 rounded-2xl border border-glass-border bg-glass px-5 py-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:px-7"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6 flex flex-col justify-between gap-2.5 rounded-2xl border border-glass-border bg-glass px-4 py-3 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:px-6"
         >
-          <div className="flex items-center gap-2.5 text-xs font-medium text-ink">
-            <span className="relative flex h-2.5 w-2.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-ink">
+            <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-status" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-status" />
             </span>
             <span>
               Available for Full-Stack, Frontend &amp; Design Projects
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-ink" />
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-muted">
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3 text-ink" />
               <span>{PROFILE.location}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink">
-              <Clock className="h-3.5 w-3.5 text-status" />
+            <span className="inline-flex items-center gap-1 font-mono text-ink">
+              <Clock className="h-3 w-3 text-status" />
               <span>{watTime}</span>
             </span>
           </div>
         </motion.div>
 
-        {/* Two-Column Hub */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Compact Two-Column Hub */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left Column: Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-between rounded-3xl border border-glass-border bg-glass p-6 shadow-lg backdrop-blur-md sm:p-8 lg:col-span-5"
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between rounded-2xl border border-glass-border bg-glass p-5 shadow-md backdrop-blur-md sm:rounded-3xl sm:p-6 lg:col-span-5"
           >
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>DIRECT CHANNELS</span>
               </div>
 
-              <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-ink sm:text-4xl">
+              <h2 className="mt-2 font-serif text-2xl font-normal leading-tight text-ink sm:text-3xl">
                 Let&apos;s build something memorable.
               </h2>
 
-              <p className="mt-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Whether you are looking to launch a high-converting business
-                site, redesign your brand, or build a custom web app, reach out
-                directly on any channel below.
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                Reach out directly on any channel below to discuss a new site,
+                redesign, or custom web app.
               </p>
 
-              <div className="mt-7 space-y-3.5">
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-glass-border bg-cream-card/60 p-3.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+              <div className="mt-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-glass-border bg-cream-card/60 p-2.5 sm:p-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" />
                     <span className="truncate text-xs font-medium text-ink">
                       {PROFILE.email}
                     </span>
@@ -251,7 +250,7 @@ export default function ContactSection({ formState, onFormChange }) {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex items-center gap-1 rounded-lg border border-glass-border bg-glass px-2.5 py-1.5 text-[10px] font-medium text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
+                      className="inline-flex items-center gap-1 rounded-lg border border-glass-border bg-glass px-2 py-1 text-[10px] font-medium text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
                     >
                       {copyStatus === "copied" ? (
                         <>
@@ -272,7 +271,7 @@ export default function ContactSection({ formState, onFormChange }) {
                     </button>
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="rounded-lg bg-charcoal px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-ink-light transition-colors hover:bg-charcoal-soft"
+                      className="rounded-lg bg-charcoal px-2.5 py-1 text-[10px] font-semibold tracking-wider text-ink-light transition-colors hover:bg-charcoal-soft"
                     >
                       MAIL
                     </a>
@@ -287,9 +286,9 @@ export default function ContactSection({ formState, onFormChange }) {
                       : ""}
                 </span>
 
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-glass-border bg-cream-card/60 p-3.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-glass-border bg-cream-card/60 p-2.5 sm:p-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" />
                     <span className="truncate text-xs font-medium text-ink">
                       {PROFILE.phoneIntl}
                     </span>
@@ -297,22 +296,22 @@ export default function ContactSection({ formState, onFormChange }) {
                   <div className="flex shrink-0 items-center gap-1.5">
                     <a
                       href={PROFILE.phoneHref}
-                      className="rounded-lg border border-glass-border bg-glass px-2.5 py-1.5 text-[10px] font-medium tracking-wider text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
+                      className="rounded-lg border border-glass-border bg-glass px-2 py-1 text-[10px] font-medium tracking-wider text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
                     >
                       CALL
                     </a>
                     <a
                       href={PROFILE.smsHref}
-                      className="rounded-lg border border-glass-border bg-glass px-2.5 py-1.5 text-[10px] font-medium tracking-wider text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
+                      className="rounded-lg border border-glass-border bg-glass px-2 py-1 text-[10px] font-medium tracking-wider text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
                     >
                       SMS
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-glass-border bg-cream-card/60 p-3.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <MessageCircle className="h-4 w-4 shrink-0 text-status" />
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-glass-border bg-cream-card/60 p-2.5 sm:p-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0 text-status" />
                     <span className="truncate text-xs font-medium text-ink">
                       {PROFILE.phoneDisplay}
                     </span>
@@ -321,7 +320,7 @@ export default function ContactSection({ formState, onFormChange }) {
                     href={PROFILE.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-charcoal px-3 py-1.5 text-[10px] font-semibold tracking-wider text-[var(--color-badge-icon)] transition-colors hover:bg-charcoal-soft"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-charcoal px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[var(--color-badge-icon)] transition-colors hover:bg-charcoal-soft"
                   >
                     <span>WHATSAPP</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -330,30 +329,30 @@ export default function ContactSection({ formState, onFormChange }) {
               </div>
             </div>
 
-            <p className="mt-7 border-t border-ash-line/70 pt-4 text-[11px] text-ink-muted">
+            <p className="mt-4 border-t border-ash-line/70 pt-3 text-[11px] text-ink-muted">
               Typical response time: under 2 hours during WAT daytime hours.
             </p>
           </motion.div>
 
-          {/* Right Column: Interactive Message Inquiry Composer */}
+          {/* Right Column: Compact Message Inquiry Composer */}
           <motion.form
             noValidate
             onSubmit={handleSendWhatsApp}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{
-              duration: 0.7,
-              delay: 0.1,
+              duration: 0.6,
+              delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="rounded-3xl border border-glass-border bg-glass p-6 shadow-lg backdrop-blur-md sm:p-8 lg:col-span-7"
+            className="rounded-2xl border border-glass-border bg-glass p-5 shadow-md backdrop-blur-md sm:rounded-3xl sm:p-6 lg:col-span-7"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)] sm:text-[11px]">
                 PROJECT INQUIRY COMPOSER
               </span>
-              <span className="text-[11px] text-ink-muted">
+              <span className="text-[10px] text-ink-muted sm:text-[11px]">
                 Instant WhatsApp or Email Dispatch
               </span>
             </div>
@@ -361,14 +360,14 @@ export default function ContactSection({ formState, onFormChange }) {
             {formNotice && (
               <div
                 role="alert"
-                className="mt-4 flex items-center gap-2 rounded-xl border border-red-400/50 bg-charcoal px-4 py-3 text-xs font-medium text-red-300"
+                className="mt-3 flex items-center gap-2 rounded-xl border border-red-400/50 bg-charcoal px-3.5 py-2.5 text-xs font-medium text-red-300"
               >
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
                 <span>{formNotice}</span>
               </div>
             )}
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="inquiry-name"
@@ -420,7 +419,7 @@ export default function ContactSection({ formState, onFormChange }) {
               </div>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-3.5">
               <label
                 htmlFor="inquiry-subject"
                 className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted"
@@ -443,13 +442,13 @@ export default function ContactSection({ formState, onFormChange }) {
                   {errors.subject}
                 </p>
               )}
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {QUICK_SCOPES.map((scope) => (
                   <button
                     key={scope}
                     type="button"
                     onClick={() => updateField("subject", scope)}
-                    className={`rounded-full border px-3 py-1 text-[10px] font-medium transition-colors ${
+                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
                       subject === scope
                         ? "border-charcoal bg-charcoal text-[var(--color-badge-icon)]"
                         : "border-glass-border bg-cream-card/50 text-ink-muted hover:text-ink"
@@ -461,7 +460,7 @@ export default function ContactSection({ formState, onFormChange }) {
               </div>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-3.5">
               <label
                 htmlFor="inquiry-message"
                 className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted"
@@ -471,7 +470,7 @@ export default function ContactSection({ formState, onFormChange }) {
               <textarea
                 ref={messageRef}
                 id="inquiry-message"
-                rows={4}
+                rows={3}
                 required
                 value={message}
                 onChange={(e) => updateField("message", e.target.value)}
@@ -486,10 +485,10 @@ export default function ContactSection({ formState, onFormChange }) {
               )}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
               <button
                 type="submit"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-xs font-semibold tracking-wide text-[var(--color-badge-icon)] shadow-md transition-colors hover:bg-charcoal-soft"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--color-badge-icon)] shadow-md transition-colors hover:bg-charcoal-soft"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Send via WhatsApp</span>
@@ -498,7 +497,7 @@ export default function ContactSection({ formState, onFormChange }) {
               <button
                 type="button"
                 onClick={handleSendEmail}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-glass-border bg-cream-card/70 px-6 py-3.5 text-xs font-medium tracking-wide text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-glass-border bg-cream-card/70 px-5 py-2.5 text-xs font-medium tracking-wide text-ink transition-colors hover:bg-charcoal hover:text-ink-light"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>Send via Email</span>

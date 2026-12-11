@@ -243,7 +243,7 @@ export default function App() {
               >
                 {/* Mobile Reel Micro-Hint */}
                 <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-ink/55 md:hidden">
-                  Swipe 360° reel or tap a card
+                  Swipe reel or tap a card
                 </p>
 
                 {/* Compact Mobile Availability Pill */}

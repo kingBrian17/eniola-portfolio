@@ -167,8 +167,8 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
       if (w < 640) {
         setStageConfig({
           perspective: 480,
-          radius: 430,
-          width: 220,
+          radius: 400,
+          width: 300,
           height: 165,
         });
       } else if (w < 768) {
