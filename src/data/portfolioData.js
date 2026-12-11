@@ -127,6 +127,7 @@ export const HERO_RING_ITEMS = [
     description:
       "A member-exclusive web portal and activity tracker built for Eternals Esports, a competitive mixed-gender Call of Duty: Mobile (CODM) MP & BR clan. Built with React, Vite, Tailwind CSS, and Firebase, featuring role-based operator authentication, roster tracking, and virtual wallet management.",
     image: "/images/eternals-activity-hub.png",
+    video: "/videos/eternals-showcase.mp4",
   },
   {
     id: "ring-5",

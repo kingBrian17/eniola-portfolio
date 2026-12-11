@@ -10,7 +10,6 @@ import { HERO_RING_ITEMS } from "../data/portfolioData.js";
 
 // ============================================================
 // MOBILE 4-PROJECT SHOWCASE ITEMS
-// Replace these 4 entries with your own project screenshots later
 // ============================================================
 const MOBILE_RING_ITEMS = HERO_RING_ITEMS.slice(0, 4);
 
@@ -19,6 +18,67 @@ const CARD_FALLBACK_SVG =
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none"><rect width="400" height="240" fill="#1E2022"/><text x="200" y="125" text-anchor="middle" fill="#FAF9F6" font-family="sans-serif" font-size="14">Project Preview</text></svg>`,
   );
+
+// =========================================================================
+// UNPAUSABLE LOOPING VIDEO CARD FOR 3D RING
+// =========================================================================
+function LoopingRingVideo({ src, poster, videoRef }) {
+  const internalRef = useRef(null);
+  const ref = videoRef || internalRef;
+
+  useEffect(() => {
+    const videoEl = ref.current;
+    if (!videoEl) return;
+
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.loop = true;
+    videoEl.playsInline = true;
+
+    const ensurePlaying = () => {
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+    };
+
+    ensurePlaying();
+
+    const handleVisibility = () => {
+      if (!document.hidden) {
+        ensurePlaying();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [src, ref]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      controlsList="nodownload nofullscreen noremoteplayback"
+      onCanPlay={(e) => {
+        if (e.currentTarget.paused) {
+          e.currentTarget.play().catch(() => {});
+        }
+      }}
+      onPause={(e) => {
+        e.currentTarget.play().catch(() => {});
+      }}
+      className="pointer-events-none h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 select-none"
+    />
+  );
+}
 
 // =========================================================================
 // SHARED 3D RING ENGINE (Battery-aware, offscreen-paused & reduced-motion safe)
@@ -54,10 +114,11 @@ function applyRingFrame(sub) {
     const opacity = isVisible
       ? Math.min(1, Math.max(0, (86 - absAngle) / 14))
       : 0;
+    const hasVideo = el.dataset.hasVideo === "true";
 
     el.style.transform = `rotateY(${wrappedAngle.toFixed(3)}deg) translateZ(${-stageConfig.radius}px)`;
     el.style.opacity = opacity.toFixed(3);
-    el.style.visibility = isVisible ? "visible" : "hidden";
+    el.style.visibility = isVisible || hasVideo ? "visible" : "hidden";
     el.style.pointerEvents = isVisible ? "auto" : "none";
   }
 }
@@ -136,12 +197,11 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
 
   const containerRef = useRef(null);
   const slotRefs = useRef([]);
+  const videoRefs = useRef({});
   const subscriberRef = useRef(null);
   const hasMovedRef = useRef(false);
   const lastXRef = useRef(0);
 
-  // Mobile cycles strictly through the 4 images across 8 smooth ring slots;
-  // PC renders the full 15-slot panoramic ring.
   const ringSlots = useMemo(() => {
     if (isMobileView) {
       return Array.from({ length: 8 }, (_, i) => ({
@@ -167,9 +227,9 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
       if (w < 640) {
         setStageConfig({
           perspective: 480,
-          radius: 400,
-          width: 300,
-          height: 165,
+          radius: 430,
+          width: 220,
+          height: 200,
         });
       } else if (w < 768) {
         setStageConfig({
@@ -200,7 +260,6 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Track reduced-motion and tab visibility changes
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     sharedRingState.prefersReducedMotion = motionQuery.matches;
@@ -224,7 +283,6 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
     };
   }, []);
 
-  // Pause ticker automatically when scrolled offscreen
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -338,13 +396,16 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
             ref={(el) => {
               slotRefs.current[index] = el;
             }}
+            data-has-video={item.video ? "true" : "false"}
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               if (!hasMovedRef.current) {
                 const rect = e.currentTarget.getBoundingClientRect();
+                const activeVideo = videoRefs.current[item.slotKey];
                 onSelectImage({
                   ...item,
+                  initialTime: activeVideo ? activeVideo.currentTime : 0,
                   originRect: {
                     top: rect.top,
                     left: rect.left,
@@ -362,18 +423,28 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
               backfaceVisibility: "hidden",
             }}
           >
-            <img
-              src={item.image}
-              alt={item.title}
-              draggable={false}
-              decoding="async"
-              onError={(e) => {
-                if (e.currentTarget.src !== CARD_FALLBACK_SVG) {
-                  e.currentTarget.src = CARD_FALLBACK_SVG;
-                }
-              }}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            {item.video ? (
+              <LoopingRingVideo
+                src={item.video}
+                poster={item.image}
+                videoRef={(el) => {
+                  videoRefs.current[item.slotKey] = el;
+                }}
+              />
+            ) : (
+              <img
+                src={item.image}
+                alt={item.title}
+                draggable={false}
+                decoding="async"
+                onError={(e) => {
+                  if (e.currentTarget.src !== CARD_FALLBACK_SVG) {
+                    e.currentTarget.src = CARD_FALLBACK_SVG;
+                  }
+                }}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            )}
           </button>
         ))}
       </div>
