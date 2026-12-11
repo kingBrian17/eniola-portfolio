@@ -8,6 +8,12 @@ import React, {
 import { motion } from "framer-motion";
 import { HERO_RING_ITEMS } from "../data/portfolioData.js";
 
+// ============================================================
+// MOBILE 4-PROJECT SHOWCASE ITEMS
+// Replace these 4 entries with your own project screenshots later
+// ============================================================
+const MOBILE_RING_ITEMS = HERO_RING_ITEMS.slice(0, 4);
+
 const CARD_FALLBACK_SVG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -118,6 +124,9 @@ function syncRingTicker() {
 }
 
 export default function Hero3DRing({ onSelectImage, isPaused = false }) {
+  const [isMobileView, setIsMobileView] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 768 : false,
+  );
   const [stageConfig, setStageConfig] = useState({
     perspective: 760,
     radius: 1100,
@@ -131,24 +140,43 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
   const hasMovedRef = useRef(false);
   const lastXRef = useRef(0);
 
+  // Mobile cycles strictly through the 4 images across 8 smooth ring slots;
+  // PC renders the full 15-slot panoramic ring.
   const ringSlots = useMemo(() => {
+    if (isMobileView) {
+      return Array.from({ length: 8 }, (_, i) => ({
+        ...MOBILE_RING_ITEMS[i % MOBILE_RING_ITEMS.length],
+        slotKey: `mobile-ring-slot-${i}`,
+      }));
+    }
+
     return Array.from({ length: 15 }, (_, i) => ({
       ...HERO_RING_ITEMS[i % HERO_RING_ITEMS.length],
       slotKey: `ring-slot-${i}`,
     }));
-  }, []);
+  }, [isMobileView]);
 
+  slotRefs.current.length = ringSlots.length;
   const angleStep = 360 / ringSlots.length;
 
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
+      setIsMobileView(w < 768);
+
       if (w < 640) {
         setStageConfig({
-          perspective: 460,
-          radius: 560,
-          width: 225,
-          height: 200,
+          perspective: 480,
+          radius: 430,
+          width: 220,
+          height: 165,
+        });
+      } else if (w < 768) {
+        setStageConfig({
+          perspective: 560,
+          radius: 500,
+          width: 260,
+          height: 175,
         });
       } else if (w < 1024) {
         setStageConfig({
@@ -280,7 +308,7 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute inset-x-0 top-[13%] z-10 flex h-[25vh] min-h-[165px] cursor-grab items-center justify-center active:cursor-grabbing select-none sm:top-[17%] sm:h-[38vh]"
+      className="absolute inset-x-0 top-[25%] z-10 flex h-[28vh] min-h-[195px] cursor-grab items-center justify-center active:cursor-grabbing select-none md:top-[17%] md:h-[38vh]"
       style={{
         perspective: `${stageConfig.perspective}px`,
         touchAction: "pan-y",

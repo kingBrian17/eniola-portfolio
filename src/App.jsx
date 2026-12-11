@@ -196,21 +196,16 @@ export default function App() {
         <Navbar onNavigate={handleAnchorClick} />
 
         <main id="main-content">
-          {/* 1. HERO LANDING SECTION (Exclusive Bottom-to-Top Black -> Yellow Gradient) */}
+          {/* 1. HERO LANDING SECTION */}
           <section
             id="top"
             style={{ backgroundImage: "var(--bg-page-gradient)" }}
-            className="relative flex h-[100svh] min-h-[600px] w-full flex-col justify-between overflow-hidden bg-cream pb-7 sm:pb-9 md:pb-11"
+            className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-cream pb-6 sm:pb-9 md:pb-11"
           >
-            <div className="h-20 shrink-0 md:h-24" aria-hidden="true" />
+            <div className="h-24 md:h-24" aria-hidden="true" />
 
-            {/* Layer 1 (z-10): 360° Panoramic Banner + Mobile Interaction Hint */}
-            <div className="relative z-10 flex w-full flex-col items-center">
-              <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
-              <p className="mt-2.5 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-ink/55 md:hidden">
-                Swipe 360° reel or tap a card
-              </p>
-            </div>
+            {/* Layer 1 (z-10): 360° Panoramic Banner — Restored to exact original PC slot */}
+            <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
 
             {/* Layer 2 (z-20): Centered Hero Portrait — Fades in 1st */}
             <motion.div
@@ -246,6 +241,11 @@ export default function App() {
                 animate={HERO_LEFT_ENTRANCE.animate}
                 transition={HERO_LEFT_ENTRANCE.transition}
               >
+                {/* Mobile Reel Micro-Hint */}
+                <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-ink/55 md:hidden">
+                  Swipe 360° reel or tap a card
+                </p>
+
                 {/* Compact Mobile Availability Pill */}
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-charcoal/65 px-3 py-1 text-[10px] font-medium tracking-wide text-ink-light backdrop-blur-md md:hidden">
                   <span className="relative flex h-2 w-2">
@@ -259,7 +259,7 @@ export default function App() {
                 </div>
 
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink-muted sm:text-[11px]">
-                  HI, I&apos;M {cleanBrandName.toUpperCase()}
+                  I&apos;M A FULL-STACK
                 </p>
 
                 <h1 className="font-serif text-[38px] font-normal leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-[64px]">
@@ -267,13 +267,10 @@ export default function App() {
                   <span className="block italic text-ink">&amp; Designer</span>
                 </h1>
 
-                {/* Mobile Bio Quote (Restores desktop context on small screens) */}
+                {/* Mobile Bio Quote with Gold Highlight */}
                 <p className="mt-3 max-w-[300px] text-[13px] leading-relaxed text-ink/90 md:hidden">
                   &ldquo;{PROFILE.bioLead}
-                  <span
-                    style={{ color: "var(--color-badge-icon)" }}
-                    className="font-medium"
-                  >
+                  <span style={{ color: "#D4AF37" }} className="font-semibold">
                     {PROFILE.bioHighlight}
                   </span>
                   &rdquo;
@@ -302,8 +299,8 @@ export default function App() {
                 <p className="text-[13px] leading-relaxed text-ink">
                   &ldquo;{PROFILE.bioLead}
                   <span
-                    style={{ color: "var(--color-obsidian)" }}
-                    className="font-medium transition-colors duration-300"
+                    style={{ color: "#D4AF37" }}
+                    className="font-semibold transition-colors duration-300"
                   >
                     {PROFILE.bioHighlight}
                   </span>
