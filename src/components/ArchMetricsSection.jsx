@@ -2,7 +2,120 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ARCH_METRICS, PROFILE } from "../data/portfolioData.js";
 
-function GlassMetricCard({ metric, compact = false }) {
+// ============================================================
+// METRIC COUNTER SPEED CONFIGURATION
+// ============================================================
+const METRIC_COUNT_DURATION_MS = 1500; // Total count-up duration in ms (e.g. 800 = fast, 2500 = slow)
+const METRIC_COUNT_DELAY_MS = 520; // Delay in ms after cards fade in before counting starts
+
+function parseMetricString(raw) {
+  const stringVal = String(raw ?? "");
+  const match = stringVal.match(/^([^\d.-]*)([\d.,]+)(.*)$/);
+  if (!match) {
+    return {
+      isNumeric: false,
+      stringVal,
+      prefix: "",
+      target: NaN,
+      decimals: 0,
+      hasCommas: false,
+      suffix: "",
+    };
+  }
+  const prefix = match[1];
+  const rawNumberStr = match[2];
+  const suffix = match[3];
+  const hasCommas = rawNumberStr.includes(",");
+  const decimalPart = rawNumberStr.split(".")[1];
+  const decimals = decimalPart ? decimalPart.length : 0;
+  const target = parseFloat(rawNumberStr.replace(/,/g, ""));
+
+  return {
+    isNumeric: !Number.isNaN(target),
+    stringVal,
+    prefix,
+    target,
+    decimals,
+    hasCommas,
+    suffix,
+  };
+}
+
+function AnimatedMetricValue({ value, startCounting }) {
+  const hasFinishedRef = useRef(false);
+  const highestRenderedRef = useRef(1);
+
+  const [displayValue, setDisplayValue] = useState(() => {
+    const parsed = parseMetricString(value);
+    if (!parsed.isNumeric) return parsed.stringVal;
+    return `${parsed.prefix}1${parsed.suffix}`;
+  });
+
+  useEffect(() => {
+    const parsed = parseMetricString(value);
+    if (!parsed.isNumeric) {
+      setDisplayValue(parsed.stringVal);
+      return undefined;
+    }
+
+    if (!startCounting || hasFinishedRef.current) {
+      return undefined;
+    }
+
+    let rafId = null;
+    const startValue = 1;
+
+    const delayTimeout = window.setTimeout(() => {
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / METRIC_COUNT_DURATION_MS, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const rawCurrent = startValue + (parsed.target - startValue) * eased;
+
+        const monotonicCurrent = Math.min(
+          parsed.target,
+          Math.max(highestRenderedRef.current, rawCurrent),
+        );
+        highestRenderedRef.current = monotonicCurrent;
+
+        if (progress < 1) {
+          const formattedNumber =
+            parsed.decimals > 0
+              ? monotonicCurrent.toFixed(parsed.decimals)
+              : Math.round(monotonicCurrent).toString();
+
+          const withCommas = parsed.hasCommas
+            ? Number(formattedNumber).toLocaleString(undefined, {
+                minimumFractionDigits: parsed.decimals,
+                maximumFractionDigits: parsed.decimals,
+              })
+            : formattedNumber;
+
+          setDisplayValue(`${parsed.prefix}${withCommas}${parsed.suffix}`);
+          rafId = requestAnimationFrame(step);
+        } else {
+          hasFinishedRef.current = true;
+          setDisplayValue(parsed.stringVal);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    }, METRIC_COUNT_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(delayTimeout);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, [startCounting, value]);
+
+  return <span>{displayValue}</span>;
+}
+
+function GlassMetricCard({ metric, compact = false, startCounting = false }) {
   const cardRef = useRef(null);
 
   const normX = useMotionValue(0);
@@ -91,11 +204,14 @@ function GlassMetricCard({ metric, compact = false }) {
 
       <div className="relative z-10">
         <div
-          className={`font-serif font-normal tracking-tight text-ink ${
+          className={`font-serif font-normal tabular-nums tracking-tight text-ink ${
             compact ? "text-2xl sm:text-3xl" : "text-4xl lg:text-5xl"
           }`}
         >
-          {metric.value}
+          <AnimatedMetricValue
+            value={metric.value}
+            startCounting={startCounting}
+          />
         </div>
         <div
           className={`mt-1 font-semibold uppercase tracking-[0.15em] text-ink ${
@@ -129,7 +245,7 @@ export default function ArchMetricsSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Latch into arch geometry on scroll into view; reset when returning to page top
+  // Latch once into arch geometry and start metric count-up permanently
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -138,23 +254,14 @@ export default function ArchMetricsSection() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setHasAnimated(true);
+          observer.disconnect();
         }
       },
       { rootMargin: "-18% 0px -18% 0px" },
     );
 
-    const handleScroll = () => {
-      if (window.scrollY <= 35) {
-        setHasAnimated(false);
-      }
-    };
-
     observer.observe(el);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => observer.disconnect();
   }, []);
 
   const topLeft = ARCH_METRICS[0];
@@ -168,7 +275,6 @@ export default function ArchMetricsSection() {
     ease: [0.22, 1, 0.36, 1],
   };
 
-  // Wider arch with proportional curve radius so text sits below the dome and never clips
   const animatedArchGeometry = isMobile
     ? {
         width: "90vw",
@@ -217,19 +323,19 @@ export default function ArchMetricsSection() {
         className="pointer-events-none absolute inset-0 z-20 mx-auto hidden max-w-[1200px] md:block"
       >
         <div className="pointer-events-auto absolute left-8 top-[17%] w-[235px] lg:left-12">
-          <GlassMetricCard metric={topLeft} />
+          <GlassMetricCard metric={topLeft} startCounting={hasAnimated} />
         </div>
 
         <div className="pointer-events-auto absolute right-8 top-[19%] w-[235px] lg:right-12">
-          <GlassMetricCard metric={topRight} />
+          <GlassMetricCard metric={topRight} startCounting={hasAnimated} />
         </div>
 
         <div className="pointer-events-auto absolute bottom-[16%] left-8 w-[235px] lg:left-12">
-          <GlassMetricCard metric={bottomLeft} />
+          <GlassMetricCard metric={bottomLeft} startCounting={hasAnimated} />
         </div>
 
         <div className="pointer-events-auto absolute bottom-[15%] right-8 w-[235px] lg:right-12">
-          <GlassMetricCard metric={bottomRight} />
+          <GlassMetricCard metric={bottomRight} startCounting={hasAnimated} />
         </div>
 
         <svg
@@ -344,7 +450,12 @@ export default function ArchMetricsSection() {
         className="absolute inset-x-4 bottom-6 z-20 mx-auto grid max-w-md grid-cols-2 gap-2.5 md:hidden"
       >
         {ARCH_METRICS.map((metric) => (
-          <GlassMetricCard key={metric.id} metric={metric} compact />
+          <GlassMetricCard
+            key={metric.id}
+            metric={metric}
+            compact
+            startCounting={hasAnimated}
+          />
         ))}
       </motion.div>
     </section>

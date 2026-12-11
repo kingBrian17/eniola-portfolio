@@ -5,7 +5,9 @@ export const PROFILE = {
   location: "Ibadan City, Nigeria",
   timezone: "Africa/Lagos",
   availability: "Available for new projects",
-  bio: "I partner with businesses to build, strengthen, and expand their digital footprint. Through targeted online strategies, I help brands stand out in crowded markets, connect meaningfully with their ideal audience, and turn online visibility into measurable growth.",
+  bio: "I help businesses elevate their online presence",
+  bioLead: "I help businesses ",
+  bioHighlight: "elevate their online presence",
   archHeadline: "Sites that elevate\nyour brand",
   email: "eniolafapetu9@gmail.com",
   phoneDisplay: "07065024196",
@@ -71,6 +73,7 @@ export const EXPERIENCE = [
     ],
   },
 ];
+
 export const EDUCATION = {
   eyebrow: "ACADEMIC BACKGROUND",
   level: "400 Level",
@@ -192,7 +195,7 @@ export const ARCH_METRICS = [
   {
     id: "metric-users",
     position: "top-right",
-    value: "1K+",
+    value: "999+",
     label: "ACTIVE USERS REACHED",
     sublabel: "Across launched web platforms",
   },

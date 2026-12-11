@@ -29,6 +29,24 @@ const HERO_IMAGE_SIZE = {
   desktopHeight: "92svh",
 };
 
+const HERO_PORTRAIT_ENTRANCE = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 1.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+};
+
+const HERO_LEFT_ENTRANCE = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 1.5, delay: 0.45, ease: [0.22, 1, 0.36, 1] },
+};
+
+const HERO_RIGHT_ENTRANCE = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 1.5, delay: 0.82, ease: [0.22, 1, 0.36, 1] },
+};
+
 const PORTRAIT_FALLBACK_SVG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -137,6 +155,8 @@ export default function App() {
     }
   };
 
+  const cleanBrandName = (PROFILE.brandMark || "Eniola").replace(/\.$/, "");
+
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -177,9 +197,10 @@ export default function App() {
         <Navbar onNavigate={handleAnchorClick} />
 
         <main id="main-content">
-          {/* 1. HERO LANDING SECTION */}
+          {/* 1. HERO LANDING SECTION (Exclusive Bottom-to-Top Black -> Yellow Gradient) */}
           <section
             id="top"
+            style={{ backgroundImage: "var(--bg-page-gradient)" }}
             className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-cream pb-6 sm:pb-9 md:pb-11"
           >
             <div className="h-24 md:h-24" aria-hidden="true" />
@@ -187,11 +208,11 @@ export default function App() {
             {/* Layer 1 (z-10): 360° Panoramic Banner */}
             <Hero3DRing onSelectImage={setSelectedImage} isPaused={false} />
 
-            {/* Layer 2 (z-20): Centered Hero Portrait (PC / Tablet only, hidden on mobile) */}
+            {/* Layer 2 (z-20): Centered Hero Portrait — Fades in 1st */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              initial={HERO_PORTRAIT_ENTRANCE.initial}
+              animate={HERO_PORTRAIT_ENTRANCE.animate}
+              transition={HERO_PORTRAIT_ENTRANCE.transition}
               style={{
                 "--hero-h-tablet": HERO_IMAGE_SIZE.tabletHeight,
                 "--hero-h-desktop": HERO_IMAGE_SIZE.desktopHeight,
@@ -204,41 +225,69 @@ export default function App() {
                 draggable={false}
                 decoding="sync"
                 onError={handlePortraitError}
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 82%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to bottom, black 82%, transparent 100%)",
+                }}
                 className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom select-none"
               />
             </motion.div>
 
-            {/* Layer 3 (z-30): Bottom Hero Typography (Signature removed) */}
-            <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-3 px-5 sm:px-8 md:flex-row md:items-end md:px-12">
+            {/* Layer 3 (z-30): Bottom-Left Texts (2nd) & Bottom-Right Texts (3rd) */}
+            <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-4 px-5 sm:px-8 md:flex-row md:items-end md:px-12">
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                initial={HERO_LEFT_ENTRANCE.initial}
+                animate={HERO_LEFT_ENTRANCE.animate}
+                transition={HERO_LEFT_ENTRANCE.transition}
               >
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink-muted sm:text-[11px]">
+                  HI, I&apos;M {cleanBrandName.toUpperCase()}
+                </p>
+
                 <h1 className="font-serif text-[38px] font-normal leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-[64px]">
                   <span className="block">Web Developer</span>
-                  <span className="block italic text-accent-gradient">
-                    &amp; Designer
-                  </span>
+                  <span className="block italic text-ink">&amp; Designer</span>
                 </h1>
+
+                <div className="mt-4 sm:mt-5">
+                  <motion.a
+                    href="#contact"
+                    onClick={(e) => handleAnchorClick(e, "#contact")}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold leading-none tracking-wide text-ink-light shadow-md transition-colors hover:bg-charcoal-soft"
+                  >
+                    Let&apos;s Talk
+                  </motion.a>
+                </div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.18,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                initial={HERO_RIGHT_ENTRANCE.initial}
+                animate={HERO_RIGHT_ENTRANCE.animate}
+                transition={HERO_RIGHT_ENTRANCE.transition}
                 className="hidden max-w-[265px] text-left md:block"
               >
                 <p className="text-[13px] leading-relaxed text-ink">
-                  &ldquo;{PROFILE.bio}&rdquo;
+                  &ldquo;{PROFILE.bioLead}
+                  <span
+                    style={{ color: "var(--color-obsidian)" }}
+                    className="font-medium transition-colors duration-300"
+                  >
+                    {PROFILE.bioHighlight}
+                  </span>
+                  &rdquo;
+                </p>
+                <p
+                  style={{
+                    fontFamily:
+                      "'Alex Brush', 'Allura', 'Herr Von Muellerhoff', cursive",
+                  }}
+                  className="mt-2 text-3xl leading-none text-ink/90"
+                >
+                  {cleanBrandName}
                 </p>
               </motion.div>
             </div>

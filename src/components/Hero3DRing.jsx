@@ -5,6 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { motion } from "framer-motion";
 import { HERO_RING_ITEMS } from "../data/portfolioData.js";
 
 const CARD_FALLBACK_SVG =
@@ -19,6 +20,7 @@ const CARD_FALLBACK_SVG =
 const sharedRingState = {
   rotation: 0,
   velocity: 0,
+  hasPlayedIntroSpin: false,
   isDragging: false,
   isHovered: false,
   isDocumentHidden: false,
@@ -82,14 +84,14 @@ function tickSharedRing(now) {
   const frameScale = dt / 16.667;
 
   if (!sharedRingState.isDragging) {
-    if (Math.abs(sharedRingState.velocity) > 0.01) {
+    if (Math.abs(sharedRingState.velocity) > 0.11) {
       sharedRingState.rotation += sharedRingState.velocity * frameScale;
-      sharedRingState.velocity *= Math.pow(0.94, frameScale);
-    } else if (
-      !sharedRingState.isHovered &&
-      !sharedRingState.prefersReducedMotion
-    ) {
-      sharedRingState.rotation += 0.11 * frameScale;
+      sharedRingState.velocity *= Math.pow(0.955, frameScale);
+    } else {
+      sharedRingState.velocity = 0;
+      if (!sharedRingState.isHovered && !sharedRingState.prefersReducedMotion) {
+        sharedRingState.rotation += 0.11 * frameScale;
+      }
     }
   }
 
@@ -146,7 +148,7 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
           perspective: 460,
           radius: 560,
           width: 225,
-          height: 130,
+          height: 200,
         });
       } else if (w < 1024) {
         setStageConfig({
@@ -217,6 +219,14 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
   }, []);
 
   useLayoutEffect(() => {
+    if (
+      !sharedRingState.hasPlayedIntroSpin &&
+      !sharedRingState.prefersReducedMotion
+    ) {
+      sharedRingState.hasPlayedIntroSpin = true;
+      sharedRingState.velocity = 3.4;
+    }
+
     const subscriber = {
       slotRefs: slotRefs.current,
       stageConfig,
@@ -265,13 +275,15 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
   };
 
   return (
-    <div
+    <motion.div
       ref={containerRef}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="absolute inset-x-0 top-[13%] z-10 flex h-[25vh] min-h-[165px] cursor-grab items-center justify-center active:cursor-grabbing select-none sm:top-[17%] sm:h-[38vh]"
       style={{
         perspective: `${stageConfig.perspective}px`,
         touchAction: "pan-y",
-        transform: "translateZ(0)",
       }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -337,6 +349,6 @@ export default function Hero3DRing({ onSelectImage, isPaused = false }) {
           </button>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
