@@ -320,7 +320,7 @@ export default function ContactSection({ formState, onFormChange }) {
                     href={PROFILE.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-charcoal px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[var(--color-badge-icon)] transition-colors hover:bg-charcoal-soft"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-green-600 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[var(--color-badge-icon)] transition-colors hover:bg-charcoal-soft"
                   >
                     <span>WHATSAPP</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -488,7 +488,7 @@ export default function ContactSection({ formState, onFormChange }) {
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
               <button
                 type="submit"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--color-badge-icon)] shadow-md transition-colors hover:bg-charcoal-soft"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--color-badge-icon)] shadow-md transition-colors hover:bg-charcoal-soft"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Send via WhatsApp</span>
